@@ -1,0 +1,13 @@
+{
+  "name": "blue-barn",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./deploy"
+  },
+  "routes": [
+    { "pattern": "bluebarn.com.au", "custom_domain": true },
+    { "pattern": "www.bluebarn.com.au", "custom_domain": true }
+  ]
+}
