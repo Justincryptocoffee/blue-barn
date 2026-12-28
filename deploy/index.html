@@ -1,35 +1,299 @@
 ﻿<!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <link rel="icon" type="image/png" href="./favicon.png" />
-    <title>Blue Barn — Country Victoria's Hidden Treasure Trove</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blue Barn Campbells Creek — Fresh eggs, tomatoes, potatoes and vintage goods</title>
     <meta
       name="description"
-      content="Thousands of vintage finds, farm tools, furniture and country bric-a-brac in one big blue barn at Campbells Creek, Victoria. Open every weekend."
+      content="Blue Barn at 62 Midland Highway, Campbells Creek. Fresh eggs, freshly grown tomatoes and potatoes in abundance every weekend, plus fruit, plants, flowers, hanging plants and vintage goods. Open Saturday and Sunday, 9am–4pm."
     />
-    <meta property="og:title" content="Blue Barn — The Treasure Trove of Campbells Creek" />
+    <meta name="theme-color" content="#1e4d73" />
+    <link rel="canonical" href="https://bluebarn.com.au/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:site_name" content="Blue Barn" />
+    <meta property="og:url" content="https://bluebarn.com.au/" />
+    <meta property="og:title" content="Blue Barn Campbells Creek — Fresh eggs, tomatoes and potatoes every weekend" />
     <meta
       property="og:description"
-      content="Country Victoria's hidden treasure trove. Open every Saturday & Sunday, 9am–4pm."
+      content="Fresh eggs, freshly grown tomatoes and freshly grown potatoes, available in abundance every weekend at Blue Barn, Campbells Creek. Open Saturday and Sunday, 9am–4pm."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://bluebarn.com.au/assets/og-blue-barn.jpg" />
+    <meta property="og:image:alt" content="The Blue Barn at Campbells Creek" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Blue Barn Campbells Creek — Fresh eggs, tomatoes and potatoes every weekend" />
+    <meta
+      name="twitter:description"
+      content="Fresh eggs, freshly grown tomatoes and potatoes every weekend at Blue Barn, Campbells Creek."
+    />
+    <meta name="twitter:image" content="https://bluebarn.com.au/assets/og-blue-barn.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&display=swap"
       rel="stylesheet"
     />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..700&family=Geist+Mono:wght@300..600&family=Inter:wght@400..700&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="./assets/index-CMHvREZ7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-inZ8SRh8.css">
+    <link rel="stylesheet" href="/assets/site.css" />
+    <link rel="preload" as="image" href="/assets/hero-driveway-800.webp" type="image/webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": ["Farm", "Store"],
+        "name": "Blue Barn",
+        "url": "https://bluebarn.com.au/",
+        "image": "https://bluebarn.com.au/assets/og-blue-barn.jpg",
+        "telephone": "+61450734059",
+        "email": "hello@bluebarn.com.au",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "62 Midland Highway",
+          "addressLocality": "Campbells Creek",
+          "addressRegion": "VIC",
+          "postalCode": "3451",
+          "addressCountry": "AU"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -37.1055118,
+          "longitude": 144.1935985
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday", "Sunday"],
+            "opens": "09:00",
+            "closes": "16:00"
+          }
+        ],
+        "areaServed": ["Campbells Creek", "Castlemaine"]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="Blue Barn home">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M5 19 L24 6 L43 19" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M8 19 V42 H40 V19" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+            <path d="M19 24 V42 M29 24 V42 M19 24 H29 V42 H19 Z M19 24 L29 33 M29 24 L19 33" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+          <span>Blue Barn</span>
+        </a>
+        <nav class="nav-desktop" aria-label="Primary">
+          <a href="/#produce">This weekend</a>
+          <a href="/#items">Items</a>
+          <a href="/nursery/">Nursery</a>
+          <a href="/#visit">Visit</a>
+        </nav>
+        <div class="header-actions">
+          <a class="icon-btn" href="tel:+61450734059">Call</a>
+          <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-panel">Menu</button>
+        </div>
+      </div>
+      <nav class="nav-panel wrap" id="nav-panel" aria-label="Mobile">
+        <a href="/#produce">This weekend</a>
+        <a href="/#items">Items for sale</a>
+        <a href="/nursery/">Nursery</a>
+        <a href="/#visit">Visit and contact</a>
+        <a href="tel:+61450734059">Call 0450 734 059</a>
+      </nav>
+    </header>
+
+    <div id="home-view">
+      <section class="hero" aria-label="Blue Barn">
+        <div class="hero-media">
+          <picture>
+            <source type="image/webp" srcset="/assets/hero-driveway-800.webp 800w, /assets/hero-driveway-1400.webp 1400w" sizes="100vw" />
+            <img
+              src="/assets/hero-driveway-800.jpg"
+              srcset="/assets/hero-driveway-800.jpg 800w, /assets/hero-driveway-1400.jpg 1400w"
+              sizes="100vw"
+              width="1400"
+              height="788"
+              alt="Driveway up to the Blue Barn at Campbells Creek"
+              fetchpriority="high"
+            />
+          </picture>
+          <div class="hero-copy">
+            <div class="wrap">
+              <p class="eyebrow">Campbells Creek · Victoria</p>
+              <h1>Blue Barn</h1>
+              <p class="lede">Farm produce and vintage goods with Paul and Angela. Open every Saturday and Sunday, 9am–4pm.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#produce">This weekend</a>
+                <a class="btn btn-secondary" href="#visit">Visit the farm</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main id="main">
+        <section class="produce" id="produce">
+          <div class="wrap">
+            <h2>Fresh eggs, tomatoes and potatoes this weekend</h2>
+            <p>Fresh eggs. Freshly grown tomatoes. Freshly grown potatoes. Available in abundance every weekend at Blue Barn, Campbells Creek.</p>
+            <div class="produce-grid">
+              <article class="produce-card">
+                <strong>Fresh eggs</strong>
+                Free-range eggs, ready for the weekend shop.
+              </article>
+              <article class="produce-card">
+                <strong>Freshly grown tomatoes</strong>
+                Available in abundance every weekend.
+              </article>
+              <article class="produce-card">
+                <strong>Freshly grown potatoes</strong>
+                Available in abundance every weekend.
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="offerings">
+          <div class="wrap">
+            <h2>At the farm and in the barn</h2>
+            <p class="intro">Come for the weekend produce, then have a rummage through the vintage goods.</p>
+            <ul class="offer-list">
+              <li>Free-range eggs</li>
+              <li>Potatoes</li>
+              <li>Fruit</li>
+              <li>Plants</li>
+              <li>Flowers</li>
+              <li>Hanging plants</li>
+              <li>Vintage goods</li>
+              <li>Nursery plants</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section" id="visit-quick">
+          <div class="wrap">
+            <h2>Open this weekend</h2>
+            <p class="intro">Pull off the Midland Highway at Campbells Creek. Cash or card. No postage and no online checkout.</p>
+            <dl class="quick-facts">
+              <div class="fact">
+                <div>
+                  <dt>Hours</dt>
+                  <dd>Every Saturday and Sunday, 9am–4pm</dd>
+                </div>
+              </div>
+              <div class="fact">
+                <div>
+                  <dt>Phone</dt>
+                  <dd><a href="tel:+61450734059">0450 734 059</a></dd>
+                </div>
+              </div>
+              <div class="fact">
+                <div>
+                  <dt>Address</dt>
+                  <dd><a href="https://maps.google.com/?q=62+Midland+Highway,+Campbells+Creek+VIC+3451">62 Midland Highway, Campbells Creek VIC 3451</a></dd>
+                </div>
+              </div>
+              <div class="fact">
+                <div>
+                  <dt>Email</dt>
+                  <dd><a href="mailto:hello@bluebarn.com.au">hello@bluebarn.com.au</a></dd>
+                </div>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="section" id="items">
+          <div class="wrap">
+            <h2>Items for sale</h2>
+            <p class="intro">A fresh rummage every weekend. Spotted something? Come and grab it — first in, best dressed.</p>
+            <div class="filters" id="filters" role="group" aria-label="Filter items by category"></div>
+            <p class="muted" id="item-count">Loading items…</p>
+            <div class="cards" id="available-items"></div>
+          </div>
+        </section>
+
+        <section class="section" id="sold">
+          <div class="wrap">
+            <h2>Recently sold</h2>
+            <p class="intro">Gone to a good home. This is why it pays to visit early.</p>
+            <div class="sold-list" id="sold-items"></div>
+          </div>
+        </section>
+
+        <section class="section" id="visit">
+          <div class="wrap">
+            <h2>Visit the farm</h2>
+            <p>Pull off the Midland Highway and follow the big blue gates. We're a real working farm — bring cash or your card, have a wander through the shed, and take home a treasure. No postage, no online checkout: it all happens here at the barn.</p>
+            <picture>
+              <source type="image/webp" srcset="/assets/hero-barn-800.webp 800w, /assets/hero-barn-1400.webp 1400w" sizes="(min-width: 720px) 1080px, 100vw" />
+              <img
+                class="visit-photo"
+                src="/assets/hero-barn-800.jpg"
+                srcset="/assets/hero-barn-800.jpg 800w, /assets/hero-barn-1400.jpg 1400w"
+                sizes="(min-width: 720px) 1080px, 100vw"
+                width="1400"
+                height="788"
+                alt="The Blue Barn at golden hour with red market umbrellas and tables of plants out the front"
+                loading="lazy"
+              />
+            </picture>
+            <dl class="quick-facts">
+              <div class="fact">
+                <div>
+                  <dt>Address</dt>
+                  <dd>62 Midland Highway, Campbells Creek VIC 3451</dd>
+                </div>
+              </div>
+              <div class="fact">
+                <div>
+                  <dt>Opening hours</dt>
+                  <dd>Open every Saturday and Sunday · 9am–4pm</dd>
+                </div>
+              </div>
+              <div class="fact">
+                <div>
+                  <dt>Phone</dt>
+                  <dd><a href="tel:+61450734059" data-testid="link-phone">0450 734 059</a></dd>
+                </div>
+              </div>
+              <div class="fact">
+                <div>
+                  <dt>Email</dt>
+                  <dd><a href="mailto:hello@bluebarn.com.au" data-testid="link-email">hello@bluebarn.com.au</a></dd>
+                </div>
+              </div>
+            </dl>
+            <a class="map-link" href="https://maps.google.com/?q=62+Midland+Highway,+Campbells+Creek+VIC+3451">Open directions to Blue Barn</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="app-view" class="hidden"></div>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© 2026 Blue Barn · Campbells Creek, Victoria</p>
+        <p class="footer-links">
+          <a href="tel:+61450734059">Call 0450 734 059</a>
+          <a href="mailto:hello@bluebarn.com.au">Email</a>
+          <a href="/#/signin">Owner sign in</a>
+          <span id="social-links"></span>
+        </p>
+        <!-- Facebook: when the Blue Barn page exists, set SOCIAL.facebook in /assets/site.js. No link is shown until then. -->
+      </div>
+    </footer>
+
+    <nav class="dock" aria-label="Quick contact">
+      <a href="tel:+61450734059">Call</a>
+      <a class="alt" href="https://maps.google.com/?q=62+Midland+Highway,+Campbells+Creek+VIC+3451">Directions</a>
+      <a href="/#visit">Hours</a>
+    </nav>
+
+    <script src="/assets/site.js" defer></script>
   </body>
 </html>
-
