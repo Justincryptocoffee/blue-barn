@@ -16,7 +16,9 @@ npm install
 npm run deploy
 ```
 
-Source for the published site is in `deploy/`.
+Source for the published site is in `deploy/`. Run `npm run build` to check the static files before deploying.
+
+When the Blue Barn Facebook page exists, set `SOCIAL.facebook` in `deploy/assets/site.js`. Until then the site shows no Facebook link.
 
 ## Status
 
