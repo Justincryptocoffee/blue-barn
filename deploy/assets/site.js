@@ -22,6 +22,110 @@
   const FALLBACK_PHOTO = "/assets/item_old_books-DBkckpdy.jpg";
   // Add the Blue Barn Facebook page URL here when it exists. Leave blank until then.
   const SOCIAL = { facebook: "" };
+  const DEFAULT_CONTENT = {
+    brand_name: "Blue Barn",
+    brand_tagline: "Campbells Creek · Victoria",
+    hero_heading: "Blue Barn",
+    hero_lede: "Farm produce and vintage goods with Paul and Angela. Open every Saturday and Sunday, 10am–4pm.",
+    hours_summary: "Every Saturday and Sunday, 10am–4pm",
+    produce_heading: "Fresh eggs, tomatoes and potatoes this weekend",
+    produce_body: "Fresh eggs. Freshly grown tomatoes. Freshly grown potatoes. Available in abundance every weekend at Blue Barn, Campbells Creek.",
+    produce_eggs_title: "Fresh eggs",
+    produce_eggs_body: "Free-range eggs, ready for the weekend shop.",
+    produce_tomatoes_title: "Freshly grown tomatoes",
+    produce_tomatoes_body: "Available in abundance every weekend.",
+    produce_potatoes_title: "Freshly grown potatoes",
+    produce_potatoes_body: "Available in abundance every weekend.",
+    offerings_heading: "At the farm and in the barn",
+    offerings_intro: "Come for the weekend produce, then have a rummage through the vintage goods.",
+    visit_quick_heading: "Open this weekend",
+    visit_quick_intro: "Pull off the Midland Highway at Campbells Creek. Cash or card. No postage and no online checkout.",
+    items_heading: "Items for sale",
+    items_intro: "A fresh rummage every weekend. Spotted something? Come and grab it — first in, best dressed.",
+    sold_heading: "Recently sold",
+    sold_intro: "Gone to a good home. This is why it pays to visit early.",
+    nursery_heading: "Nursery",
+    nursery_lede: "Gardenias, fruit trees, and plants grown for country gardens.",
+    nursery_body: "This is a holding page while we finish the full nursery catalogue. Come visit the farm on weekends to see what’s ready to take home. Plants, flowers and hanging plants are also part of what Blue Barn offers.",
+    nursery_visit_heading: "Visit the farm nursery",
+    nursery_hours_note: "Pull off the Midland Highway at Campbells Creek and wander through. Open every Saturday and Sunday, 10am–4pm. Nursery stock is cash or card at the farm — no postage, no online checkout yet.",
+    visit_heading: "Visit the farm",
+    visit_body: "Pull off the Midland Highway and follow the big blue gates. We're a real working farm — bring cash or your card, have a wander through the shed, and take home a treasure. No postage, no online checkout: it all happens here at the barn.",
+    address: "62 Midland Highway, Campbells Creek VIC 3451",
+    opening_hours: "Open every Saturday and Sunday · 10am–4pm",
+    phone: "0450 734 059",
+    email: "hello@bluebarn.com.au",
+    footer_line: "© 2026 Blue Barn · Campbells Creek, Victoria",
+    footer_note: "",
+    nursery_footer_line: "© 2026 Blue Barn · Nursery · Campbells Creek, Victoria",
+  };
+  const CONTENT_GROUPS = [
+    {
+      title: "Header, brand and hero",
+      fields: [
+        ["brand_name", "Brand name", "input"],
+        ["brand_tagline", "Brand tagline", "input"],
+        ["hero_heading", "Hero heading", "input"],
+        ["hero_lede", "Hero wording", "textarea"],
+        ["hours_summary", "Opening hours summary", "input"],
+      ],
+    },
+    {
+      title: "This weekend produce",
+      fields: [
+        ["produce_heading", "Produce heading", "input"],
+        ["produce_body", "Produce wording", "textarea"],
+        ["produce_eggs_title", "Eggs title", "input"],
+        ["produce_eggs_body", "Eggs wording", "input"],
+        ["produce_tomatoes_title", "Tomatoes title", "input"],
+        ["produce_tomatoes_body", "Tomatoes wording", "input"],
+        ["produce_potatoes_title", "Potatoes title", "input"],
+        ["produce_potatoes_body", "Potatoes wording", "input"],
+      ],
+    },
+    {
+      title: "Items",
+      fields: [
+        ["offerings_heading", "Farm offerings heading", "input"],
+        ["offerings_intro", "Farm offerings wording", "textarea"],
+        ["items_heading", "Items heading", "input"],
+        ["items_intro", "Items wording", "textarea"],
+        ["sold_heading", "Sold heading", "input"],
+        ["sold_intro", "Sold wording", "textarea"],
+      ],
+    },
+    {
+      title: "Nursery",
+      fields: [
+        ["nursery_heading", "Nursery heading", "input"],
+        ["nursery_lede", "Nursery wording", "textarea"],
+        ["nursery_body", "Nursery page wording", "textarea"],
+        ["nursery_visit_heading", "Nursery visit heading", "input"],
+        ["nursery_hours_note", "Nursery hours and note", "textarea"],
+      ],
+    },
+    {
+      title: "Visit and contact",
+      fields: [
+        ["visit_quick_heading", "Weekend visit heading", "input"],
+        ["visit_quick_intro", "Weekend visit wording", "textarea"],
+        ["visit_heading", "Visit heading", "input"],
+        ["visit_body", "Visit wording", "textarea"],
+        ["address", "Address", "input"],
+        ["opening_hours", "Opening hours", "input"],
+        ["phone", "Phone", "input"],
+        ["email", "Email", "input"],
+      ],
+    },
+    {
+      title: "Footer",
+      fields: [
+        ["footer_line", "Footer line", "input"],
+        ["nursery_footer_line", "Nursery footer line", "input"],
+        ["footer_note", "Footer note", "textarea"],
+      ],
+    },
+  ];
 
   const homeView = document.getElementById("home-view");
   const appView = document.getElementById("app-view");
@@ -31,6 +135,7 @@
   let items = [];
   let category = "All";
   let ownerSecret = localStorage.getItem(SECRET_KEY) || "";
+  let siteContent = { ...DEFAULT_CONTENT };
 
   const headers = {
     apikey: SUPABASE_KEY,
@@ -75,6 +180,77 @@
       .replaceAll('"', "&quot;");
   }
 
+  function mergeContent(value) {
+    const next = { ...DEFAULT_CONTENT };
+    if (!value || typeof value !== "object") return next;
+    Object.keys(DEFAULT_CONTENT).forEach((key) => {
+      if (typeof value[key] === "string") next[key] = value[key];
+    });
+    return next;
+  }
+
+  function telHref(phone) {
+    const digits = String(phone || "").replace(/\D/g, "");
+    if (!digits) return "tel:+61450734059";
+    if (digits.startsWith("61")) return `tel:+${digits}`;
+    if (digits.startsWith("0")) return `tel:+61${digits.slice(1)}`;
+    return `tel:${digits}`;
+  }
+
+  function mapsHref(address) {
+    return `https://maps.google.com/?q=${encodeURIComponent(address || DEFAULT_CONTENT.address)}`;
+  }
+
+  function applySiteContent(content) {
+    siteContent = mergeContent(content);
+    document.querySelectorAll("[data-content]").forEach((node) => {
+      const key = node.getAttribute("data-content");
+      if (!(key in siteContent)) return;
+      const value = siteContent[key];
+      node.textContent = value;
+      if (key === "footer_note") node.hidden = !value;
+    });
+    document.querySelectorAll("[data-phone-link]").forEach((node) => {
+      node.setAttribute("href", telHref(siteContent.phone));
+      const label = node.getAttribute("data-phone-label");
+      if (label != null) node.textContent = `${label}${siteContent.phone}`;
+    });
+    document.querySelectorAll("[data-email-link]").forEach((node) => {
+      node.setAttribute("href", `mailto:${siteContent.email}`);
+      if (node.hasAttribute("data-content")) node.textContent = siteContent.email;
+    });
+    document.querySelectorAll("[data-address-link]").forEach((node) => {
+      node.setAttribute("href", mapsHref(siteContent.address));
+      if (node.hasAttribute("data-content")) node.textContent = siteContent.address;
+    });
+    const brand = document.querySelector(".brand");
+    if (brand) brand.setAttribute("aria-label", `${siteContent.brand_name} home`);
+    updateJsonLd();
+  }
+
+  function updateJsonLd() {
+    const script = document.getElementById("site-jsonld");
+    if (!script) return;
+    try {
+      const data = JSON.parse(script.textContent);
+      data.name = siteContent.brand_name;
+      data.telephone = telHref(siteContent.phone).replace(/^tel:/, "");
+      data.email = siteContent.email;
+      script.textContent = JSON.stringify(data);
+    } catch {
+      // Keep the static JSON-LD defaults if parsing fails.
+    }
+  }
+
+  async function loadSiteContent() {
+    try {
+      const rows = await api("site_content?id=eq.1&select=content");
+      applySiteContent(rows?.[0]?.content || DEFAULT_CONTENT);
+    } catch {
+      applySiteContent(DEFAULT_CONTENT);
+    }
+  }
+
   function parseRoute() {
     const raw = (location.hash || "#/").replace(/^#/, "") || "/";
     const [pathPart, query] = raw.split("?");
@@ -89,6 +265,7 @@
   }
 
   function showHome() {
+    if (!homeView || !appView) return;
     homeView.classList.remove("hidden");
     appView.classList.add("hidden");
     appView.innerHTML = "";
@@ -229,8 +406,8 @@
       <p>${escapeHtml(item.description || "")}</p>
       <p>${sold ? "This item has sold." : "To reserve or ask about this item, call or visit on the weekend."}</p>
       <div class="toolbar">
-        <a class="btn btn-solid" href="tel:+61450734059">Call 0450 734 059</a>
-        <a class="btn btn-outline" href="mailto:hello@bluebarn.com.au">Email the barn</a>
+        <a class="btn btn-solid" href="${escapeHtml(telHref(siteContent.phone))}">Call ${escapeHtml(siteContent.phone)}</a>
+        <a class="btn btn-outline" href="mailto:${escapeHtml(siteContent.email)}">Email the barn</a>
       </div>
       <section class="panel">
         <h2>Questions and comments</h2>
@@ -294,7 +471,7 @@
     showApp(`
       <div class="panel stack">
         <h1>Owner sign in</h1>
-        <p class="muted">Manage barn listings. Staff access only.</p>
+        <p class="muted">Manage barn listings and website wording. Staff access only.</p>
         ${message ? `<p class="error">${escapeHtml(message)}</p>` : ""}
         <form id="signin-form" class="stack">
           <label>Owner password <input id="password" name="password" type="password" autocomplete="current-password" required /></label>
@@ -342,6 +519,23 @@
     return false;
   }
 
+  function dashboardTabs(active) {
+    return `
+      <div class="dash-tabs" role="tablist" aria-label="Owner dashboard">
+        <a class="dash-tab" href="#/dashboard" role="tab" aria-selected="${active === "items"}"${active === "items" ? ' aria-current="page"' : ""}>Items</a>
+        <a class="dash-tab" href="#/dashboard/content" role="tab" aria-selected="${active === "content"}"${active === "content" ? ' aria-current="page"' : ""}>Website content</a>
+      </div>
+    `;
+  }
+
+  function bindSignOut() {
+    document.getElementById("signout-btn")?.addEventListener("click", () => {
+      ownerSecret = "";
+      localStorage.removeItem(SECRET_KEY);
+      location.hash = "#/";
+    });
+  }
+
   async function renderDashboard() {
     if (!(await requireOwner())) return;
     document.title = "Owner dashboard — Blue Barn";
@@ -350,6 +544,7 @@
       <div class="toolbar">
         <h1>Owner dashboard</h1>
       </div>
+      ${dashboardTabs("items")}
       <div class="toolbar">
         <a class="btn btn-solid" href="#/dashboard/items/new">Add new item</a>
         <button class="btn btn-outline" type="button" id="signout-btn">Sign out</button>
@@ -366,10 +561,73 @@
       </div>
     `);
     observePhotos();
-    document.getElementById("signout-btn").addEventListener("click", () => {
-      ownerSecret = "";
-      localStorage.removeItem(SECRET_KEY);
-      location.hash = "#/";
+    bindSignOut();
+  }
+
+  function contentFieldHtml(key, label, kind) {
+    const value = escapeHtml(siteContent[key] || "");
+    if (kind === "textarea") {
+      return `<label>${escapeHtml(label)} <textarea name="${escapeHtml(key)}" maxlength="800">${value}</textarea></label>`;
+    }
+    return `<label>${escapeHtml(label)} <input name="${escapeHtml(key)}" maxlength="240" value="${value}" /></label>`;
+  }
+
+  async function renderContentEditor() {
+    if (!(await requireOwner())) return;
+    document.title = "Website content — Blue Barn";
+    await loadSiteContent();
+    showApp(`
+      <div class="toolbar">
+        <h1>Owner dashboard</h1>
+      </div>
+      ${dashboardTabs("content")}
+      <div class="toolbar">
+        <button class="btn btn-outline" type="button" id="signout-btn">Sign out</button>
+        <a class="btn btn-outline" href="#/">View site</a>
+      </div>
+      <form id="content-form" class="content-editor">
+        <p class="muted">Edit the website wording, hours, contact details and footer. Saved changes show on View site.</p>
+        ${CONTENT_GROUPS.map((group) => `
+          <details class="panel content-group"${group.title === "Header, brand and hero" ? " open" : ""}>
+            <summary>${escapeHtml(group.title)}</summary>
+            <div class="stack">
+              ${group.fields.map(([key, label, kind]) => contentFieldHtml(key, label, kind)).join("")}
+            </div>
+          </details>
+        `).join("")}
+        <p class="save-status" id="content-status" hidden></p>
+        <div class="toolbar content-save">
+          <button class="btn btn-solid" type="submit">Save website content</button>
+          <a class="btn btn-outline" href="#/">View site</a>
+        </div>
+      </form>
+    `);
+    bindSignOut();
+    document.getElementById("content-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const status = document.getElementById("content-status");
+      const payload = { ...DEFAULT_CONTENT };
+      CONTENT_GROUPS.forEach((group) => {
+        group.fields.forEach(([key]) => {
+          payload[key] = form.elements[key].value.trim();
+        });
+      });
+      status.hidden = false;
+      status.className = "save-status";
+      status.textContent = "Saving…";
+      try {
+        const saved = await api("rpc/update_site_content", {
+          method: "POST",
+          body: JSON.stringify({ p_secret: ownerSecret, p_content: payload }),
+        });
+        applySiteContent(saved || payload);
+        status.className = "save-status ok";
+        status.textContent = "Saved. Open View site to see the changes.";
+      } catch {
+        status.className = "save-status error";
+        status.textContent = "Could not save website content. Please try again.";
+      }
     });
   }
 
@@ -491,14 +749,16 @@
 
   async function route() {
     setMenu(false);
+    if (!homeView || !appView) return;
     const { path } = parseRoute();
     const isAppRoute = path === "/signin" || path === "/dashboard" || path.startsWith("/dashboard/") || path.startsWith("/items/");
     if (!isAppRoute) {
       showHome();
+      applySiteContent(siteContent);
       if (!items.length) {
         try { await loadItems(); } catch {
           const count = document.getElementById("item-count");
-          if (count) count.textContent = "Items could not be loaded just now. Please call 0450 734 059.";
+          if (count) count.textContent = `Items could not be loaded just now. Please call ${siteContent.phone}.`;
         }
       } else {
         renderLists();
@@ -513,6 +773,7 @@
     if (itemMatch) return renderItem(itemMatch[1]);
     if (path === "/signin") return renderSignIn();
     if (path === "/dashboard") return renderDashboard();
+    if (path === "/dashboard/content") return renderContentEditor();
     if (path === "/dashboard/items/new") return renderEditor();
     const editMatch = path.match(/^\/dashboard\/items\/(\d+)\/edit$/);
     if (editMatch) return renderEditor(editMatch[1]);
@@ -534,6 +795,13 @@
     social.innerHTML = `<a href="${escapeHtml(SOCIAL.facebook)}">Facebook</a>`;
   }
 
-  window.addEventListener("hashchange", route);
-  route();
+  async function boot() {
+    await loadSiteContent();
+    if (homeView) {
+      window.addEventListener("hashchange", route);
+      await route();
+    }
+  }
+
+  boot();
 })();

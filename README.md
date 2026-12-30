@@ -29,6 +29,8 @@ Customer-facing site with barn listings + Nursery holding page.
 Sign-in: https://bluebarn.com.au/#/signin  
 Password is stored in Supabase function `public.moderator_secret()`.
 
+The owner dashboard can edit website wording, hours, contact details and the footer after `supabase/migrations/20261231_site_content.sql` is applied in the Blue Barn Supabase project. Until that SQL is applied, the public pages keep the static copy in `deploy/`.
+
 ## Working in Cursor
 
 Open this folder only: `C:\Users\Justin\Clients\blue-barn`

@@ -6,7 +6,7 @@
     <title>Nursery — Blue Barn Campbells Creek</title>
     <meta
       name="description"
-      content="Blue Barn Nursery at Campbells Creek — gardenias, fruit trees, plants, flowers and hanging plants. Open Saturday and Sunday, 9am–4pm."
+      content="Blue Barn Nursery at Campbells Creek — gardenias, fruit trees, plants, flowers and hanging plants. Open Saturday and Sunday, 10am–4pm."
     />
     <link rel="canonical" href="https://bluebarn.com.au/nursery/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -31,7 +31,7 @@
             <path d="M8 19 V42 H40 V19" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
             <path d="M19 24 V42 M29 24 V42 M19 24 H29 V42 H19 Z M19 24 L29 33 M29 24 L19 33" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
           </svg>
-          <span>Blue Barn</span>
+          <span data-content="brand_name">Blue Barn</span>
         </a>
         <nav class="nav-desktop" aria-label="Primary">
           <a href="/#produce">This weekend</a>
@@ -40,7 +40,7 @@
           <a href="/#visit">Visit</a>
         </nav>
         <div class="header-actions">
-          <a class="icon-btn" href="tel:+61450734059">Call</a>
+          <a class="icon-btn" href="tel:+61450734059" data-phone-link>Call</a>
           <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="nav-panel">Menu</button>
         </div>
       </div>
@@ -50,16 +50,16 @@
         <a href="/#items">Items for sale</a>
         <a href="/nursery/" aria-current="page">Nursery</a>
         <a href="/#visit">Visit and contact</a>
-        <a href="tel:+61450734059">Call 0450 734 059</a>
+        <a href="tel:+61450734059" data-phone-link data-phone-label="Call ">Call 0450 734 059</a>
       </nav>
     </header>
 
     <main id="main">
       <div class="wrap nursery-hero">
-        <p class="eyebrow" style="color: var(--primary);">Campbells Creek · Victoria</p>
-        <h1>Nursery</h1>
-        <p class="lede" style="font-family: var(--serif); font-style: italic; color: var(--muted);">Gardenias, fruit trees, and plants grown for country gardens.</p>
-        <p>This is a holding page while we finish the full nursery catalogue. Come visit the farm on weekends to see what’s ready to take home. Plants, flowers and hanging plants are also part of what Blue Barn offers.</p>
+        <p class="eyebrow" style="color: var(--primary);" data-content="brand_tagline">Campbells Creek · Victoria</p>
+        <h1 data-content="nursery_heading">Nursery</h1>
+        <p class="lede" style="font-family: var(--serif); font-style: italic; color: var(--muted);" data-content="nursery_lede">Gardenias, fruit trees, and plants grown for country gardens.</p>
+        <p data-content="nursery_body">This is a holding page while we finish the full nursery catalogue. Come visit the farm on weekends to see what’s ready to take home. Plants, flowers and hanging plants are also part of what Blue Barn offers.</p>
       </div>
 
       <section class="section" id="gardenias">
@@ -127,10 +127,10 @@
 
       <section class="section">
         <div class="wrap panel">
-          <h2>Visit the farm nursery</h2>
-          <p>Pull off the Midland Highway at Campbells Creek and wander through. Open every Saturday and Sunday, 9am–4pm. Nursery stock is cash or card at the farm — no postage, no online checkout yet.</p>
+          <h2 data-content="nursery_visit_heading">Visit the farm nursery</h2>
+          <p data-content="nursery_hours_note">Pull off the Midland Highway at Campbells Creek and wander through. Open every Saturday and Sunday, 10am–4pm. Nursery stock is cash or card at the farm — no postage, no online checkout yet.</p>
           <div class="toolbar">
-            <a class="btn btn-solid" href="tel:+61450734059">Call 0450 734 059</a>
+            <a class="btn btn-solid" href="tel:+61450734059" data-phone-link data-phone-label="Call ">Call 0450 734 059</a>
             <a class="btn btn-outline" href="/">Back to Blue Barn</a>
           </div>
         </div>
@@ -139,28 +139,21 @@
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>© 2026 Blue Barn · Nursery · Campbells Creek, Victoria</p>
+        <p data-content="nursery_footer_line">© 2026 Blue Barn · Nursery · Campbells Creek, Victoria</p>
+        <p class="footer-note" data-content="footer_note" hidden></p>
         <p class="footer-links">
-          <a href="tel:+61450734059">Call 0450 734 059</a>
-          <a href="mailto:hello@bluebarn.com.au">Email</a>
+          <a href="tel:+61450734059" data-phone-link data-phone-label="Call ">Call 0450 734 059</a>
+          <a href="mailto:hello@bluebarn.com.au" data-email-link>Email</a>
         </p>
       </div>
     </footer>
 
     <nav class="dock" aria-label="Quick contact">
-      <a href="tel:+61450734059">Call</a>
-      <a class="alt" href="https://maps.google.com/?q=62+Midland+Highway,+Campbells+Creek+VIC+3451">Directions</a>
+      <a href="tel:+61450734059" data-phone-link>Call</a>
+      <a class="alt" href="https://maps.google.com/?q=62+Midland+Highway,+Campbells+Creek+VIC+3451" data-address-link>Directions</a>
       <a href="/#visit">Hours</a>
     </nav>
 
-    <script>
-      const menuBtn = document.getElementById("menu-btn");
-      const navPanel = document.getElementById("nav-panel");
-      menuBtn.addEventListener("click", () => {
-        const open = !navPanel.classList.contains("open");
-        navPanel.classList.toggle("open", open);
-        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      });
-    </script>
+    <script src="/assets/site.js" defer></script>
   </body>
 </html>
