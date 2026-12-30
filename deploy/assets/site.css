@@ -526,6 +526,9 @@ textarea { min-height: 120px; resize: vertical; }
 }
 .hidden { display: none !important; }
 
+body.app-open .dock { display: none; }
+body.app-open .site-footer { padding-bottom: 1.6rem; }
+
 .item-hero img {
   width: 100%;
   max-height: 420px;

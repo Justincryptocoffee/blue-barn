@@ -266,6 +266,7 @@
 
   function showHome() {
     if (!homeView || !appView) return;
+    document.body.classList.remove("app-open");
     homeView.classList.remove("hidden");
     appView.classList.add("hidden");
     appView.innerHTML = "";
@@ -273,6 +274,7 @@
   }
 
   function showApp(html) {
+    document.body.classList.add("app-open");
     homeView.classList.add("hidden");
     appView.classList.remove("hidden");
     appView.innerHTML = `<main class="section"><div class="wrap">${html}</div></main>`;
